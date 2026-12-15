@@ -2,8 +2,21 @@
 // Rewritten by the hourly WorkHub watch task from list_scheduled_tasks / list_task_runs.
 // status: running | needs_input | succeeded | failed | stopped | paused | manual | scheduled
 window.OFFICE = {
+  proposals: [
+    { n: 1, name: "تفريغ الصوت والفيديو بالعربي واللهجات", why: "5 أدوات تفريغ جديدة عليها 1,443 مستخدم في الشهر، ومفيش واحدة متخصصة في العامية", buyer: "صناع محتوى وبودكاست ومترجمين وباحثين", price: "0.004$ للدقيقة (حوالي 21$ أول شهر)", hours: 12, confidence: "عالية" },
+    { n: 2, name: "الفواتير والإيصالات لإكسل مع فحص الضريبة", why: "أدوات OCR الجديدة عليها 544 مستخدم في الشهر، ومفيش أداة بتطلع الفاتورة حقول منظمة", buyer: "محاسبين وأقسام حسابات في الخليج ومصر", price: "0.03$ للصفحة (حوالي 50$ أول شهر)", hours: 16, confidence: "متوسطة" },
+    { n: 3, name: "سرعة المواقع بالجملة + بيانات الزوار الحقيقيين", why: "منافس جديد وصل 240 مستخدم في الشهر، وبيانات CrUX مالهاش منافس", buyer: "متخصصين SEO ووكالات المواقع", price: "0.003$ للرابط (حوالي 33$ أول شهر)", hours: 8, confidence: "متوسطة" }
+  ],
   updated: "2026-12-15T16:55:00Z",
   departments: [
+    {
+      id: "rnd", name: "البحث والتطوير (أدوات الاستور)", icon: "♛",
+      staff: [
+        { id: "tool-inventor", name: "مخترع الأدوات", role: "مبرمج خبير: يدوّر على طلب حقيقي، ويقترح أدوات جديدة لاستورك بأسبابها، ومايبنيش غير بعد موافقتك", every: "كل يوم 1 الضهر",
+          status: "needs_input", lastRun: "2026-12-15T17:15:34Z", nextRun: null, runs: 1,
+          summary: "3 أدوات جديدة مستنية موافقتك: تفريغ الصوت بالعربي، والفواتير لإكسل، وسرعة المواقع" }
+      ]
+    },
     {
       id: "mgmt", name: "الإدارة", icon: "♚",
       staff: [
@@ -41,9 +54,9 @@ window.OFFICE = {
         { id: "publish-china-recall-actor", name: "مسؤول النشر", role: "ينشر أداة سحب المنتجات الصينية ورادار الدومينات", every: "مرة واحدة",
           status: "scheduled", lastRun: null, nextRun: "2026-12-15T17:00:00Z", runs: 0,
           summary: "مستني الساعة 7 بالليل (ممكن يقابل حد النشر اليومي)" },
-        { id: "publish-merge-tool-and-message-nader", name: "مسؤول النشر 2", role: "ينشر أداة دمج ملفات الفروع", every: "مرة واحدة",
+        { id: "publish-merge-tool-and-message-the client", name: "مسؤول النشر 2", role: "ينشر أداة دمج ملفات الفروع", every: "مرة واحدة",
           status: "scheduled", lastRun: null, nextRun: "2026-12-16T13:00:00Z", runs: 0,
-          summary: "بكرة 3 العصر" },
+          summary: "بكرة 3 العصر. رسالة العميل مش هتتبعت لأنه رد" },
         { id: "apify-growth", name: "مسوّق المتجر", role: "يحسّن صفحات الأدوات والكلمات والأسعار", every: "يدوي",
           status: "manual", lastRun: null, nextRun: null, runs: null,
           summary: "بيشتغل لما تطلبه" }
@@ -63,6 +76,9 @@ window.OFFICE = {
     {
       id: "ops", name: "التشغيل", icon: "♟",
       staff: [
+        { id: "office-publisher", name: "مسؤول النشر الأونلاين", role: "يرفع آخر تحديث لصفحة الشركة على GitHub كل ساعة", every: "كل ساعة مع المراقب",
+          status: "needs_input", lastRun: null, nextRun: null, runs: null,
+          summary: "مستني توكن GitHub عشان أرفع التحديثات" },
         { id: "daily-archive-old-sessions", name: "مسؤول الأرشيف", role: "يأرشف الجلسات القديمة عشان التطبيق يفضل نضيف", every: "كل يوم 11 بالليل",
           status: "succeeded", lastRun: "2026-12-14T21:01:29Z", nextRun: "2026-12-15T21:07:09Z", runs: null,
           summary: "الأرشفة خلصت" }

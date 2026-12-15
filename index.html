@@ -56,6 +56,12 @@
   .ev:last-child{border:0} .ev time{color:var(--mut);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
   .alert{background:rgba(255,176,46,.12);border:1px solid var(--wait);color:#ffd18a;border-radius:10px;padding:10px 12px;margin-bottom:16px;font-size:14px}
   .foot{color:var(--mut);font-size:12px;margin-top:12px}
+  .props{background:linear-gradient(135deg,#1a3563,#132d55);border:1px solid var(--gold);border-radius:12px;padding:16px;margin-bottom:22px}
+  .props h2{margin:0 0 4px;font-size:17px;color:var(--gold)} .props p.s{margin:0 0 12px;color:var(--mut);font-size:13px}
+  .prop{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+  .prop .h{display:flex;gap:10px;align-items:center;font-weight:700} .prop .n{background:var(--gold);color:#0b1b33;border-radius:6px;padding:1px 8px}
+  .prop .w{margin:6px 0;font-size:13.5px;line-height:1.6} .prop .m{display:flex;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:12.5px}
+  .prop .m b{color:var(--txt);font-weight:600}
   a{color:var(--gold2)}
 </style>
 </head>
@@ -74,6 +80,7 @@
       <div class="kpi"><b id="kToday">0</b><span>اشتغلوا النهارده</span></div>
       <div class="kpi"><b id="kWait">0</b><span>محتاجين ردك</span></div>
     </div>
+    <div id="props"></div>
     <div id="depts"></div>
   </section>
   <aside>
@@ -108,6 +115,10 @@ function render(){
   const waiting=all.filter(s=>s.status==="needs_input"||s.status==="failed");
   kWait.textContent=all.filter(s=>s.status==="needs_input").length;
   alerts.innerHTML=waiting.map(s=>`<div class="alert">⚠ <b>${s.name}</b>: ${s.summary}</div>`).join("");
+  const P=(O.proposals||[]);
+  props.innerHTML=P.length?`<div class="props"><h2>♛ أدوات جديدة مستنية موافقتك (${P.length})</h2><p class="s">ابعت في الشات: "وافقت على رقم ..." والمخترع يبنيها</p>`+
+    P.map(x=>`<div class="prop"><div class="h"><span class="n">${x.n}</span>${x.name}</div><div class="w">${x.why||""}</div>
+      <div class="m">${x.buyer?`<span>مين هيدفع: <b>${x.buyer}</b></span>`:""}${x.price?`<span>السعر: <b>${x.price}</b></span>`:""}${x.hours?`<span>وقت البناء: <b>${x.hours}</b></span>`:""}${x.confidence?`<span>الثقة: <b>${x.confidence}</b></span>`:""}</div></div>`).join("")+`</div>`:"";
   depts.innerHTML=O.departments.map(d=>{
     const staff=d.staff.map(s=>all.find(a=>a.id===s.id));
     const busy=staff.filter(s=>s.status==="running").length;
