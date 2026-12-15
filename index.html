@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شركة الفرسان: المكتب المباشر</title>
+<style>
+  :root{--bg:#0b1b33;--bg2:#10264a;--card:#132d55;--line:#1f3d6e;--gold:#d4af37;--gold2:#f5d778;--txt:#eef2f8;--mut:#9fb0cc;
+        --run:#33d17a;--wait:#ffb02e;--ok:#5aa9ff;--bad:#ff5d5d;--off:#6b7a93}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#173a6e 0,transparent 60%),var(--bg);color:var(--txt);
+       font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;min-height:100vh}
+  header{display:flex;align-items:center;gap:16px;padding:18px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;
+         background:rgba(11,27,51,.92);backdrop-filter:blur(6px);z-index:5;flex-wrap:wrap}
+  .logo{width:46px;height:46px;border:2px solid var(--gold);border-radius:8px 8px 24px 24px;display:grid;place-items:center;
+        color:var(--gold);font-size:28px;background:var(--bg2)}
+  h1{margin:0;font-size:22px;color:var(--gold)} h1 small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+  .live{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-weight:700}
+  .dot{width:12px;height:12px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 0 rgba(255,59,59,.7);animation:pulse 1.4s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 12px rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
+  .clock{font-variant-numeric:tabular-nums;color:var(--mut);font-weight:400}
+  main{display:grid;grid-template-columns:1fr 340px;gap:22px;padding:22px 28px}
+  @media(max-width:1000px){main{grid-template-columns:1fr}aside{position:static}}
+  @media(max-width:600px){header,main{padding:14px}h1 small{display:none}.grid{grid-template-columns:1fr}}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .kpi b{display:block;font-size:28px;color:var(--gold2)} .kpi span{color:var(--mut);font-size:13px}
+  .dept{margin-bottom:22px}
+  .dept h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .dept h2 i{font-style:normal;color:var(--gold);font-size:22px}
+  .dept h2 em{font-style:normal;color:var(--mut);font-size:13px;font-weight:400}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px}
+  .emp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative;overflow:hidden}
+  .emp.running{border-color:var(--run)} .emp.needs_input{border-color:var(--wait)} .emp.failed{border-color:var(--bad)}
+  .emp.running::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--run),transparent);
+        animation:scan 1.6s linear infinite}
+  @keyframes scan{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+  .top{display:flex;gap:10px;align-items:center}
+  .av{width:40px;height:40px;border-radius:50%;background:var(--bg2);border:2px solid var(--gold);display:grid;place-items:center;
+      color:var(--gold);font-size:20px;flex:none;position:relative}
+  .av s{position:absolute;bottom:-2px;left:-2px;width:12px;height:12px;border-radius:50%;border:2px solid var(--card);background:var(--off)}
+  .running .av s{background:var(--run);animation:pulse 1.4s infinite} .needs_input .av s{background:var(--wait)}
+  .succeeded .av s,.scheduled .av s{background:var(--ok)} .failed .av s{background:var(--bad)}
+  .nm{font-weight:700} .rl{color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.5}
+  .pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;margin-top:10px;font-weight:700}
+  .p-running{background:rgba(51,209,122,.15);color:var(--run)} .p-needs_input{background:rgba(255,176,46,.15);color:var(--wait)}
+  .p-succeeded{background:rgba(90,169,255,.15);color:var(--ok)} .p-failed,.p-stopped{background:rgba(255,93,93,.15);color:var(--bad)}
+  .p-paused,.p-manual{background:rgba(107,122,147,.2);color:#b9c4d6} .p-scheduled{background:rgba(212,175,55,.15);color:var(--gold2)}
+  .sum{margin-top:8px;font-size:13.5px;line-height:1.6}
+  .typing::after{content:"▍";animation:blink 1s steps(1) infinite;color:var(--run)} @keyframes blink{50%{opacity:0}}
+  .meta{display:flex;justify-content:space-between;margin-top:10px;color:var(--mut);font-size:12px;border-top:1px dashed var(--line);padding-top:8px}
+  .meta b{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
+  aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;align-self:start;position:sticky;top:96px}
+  aside h3{margin:0 0 12px;font-size:16px;color:var(--gold)}
+  .ev{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.55}
+  .ev:last-child{border:0} .ev time{color:var(--mut);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .alert{background:rgba(255,176,46,.12);border:1px solid var(--wait);color:#ffd18a;border-radius:10px;padding:10px 12px;margin-bottom:16px;font-size:14px}
+  .foot{color:var(--mut);font-size:12px;margin-top:12px}
+  a{color:var(--gold2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">♞</div>
+  <h1>شركة الفرسان <small>المكتب المباشر: فريق الذكاء الاصطناعي اللي شغال على شغلك</small></h1>
+  <div class="live"><span class="dot"></span> LIVE <span class="clock" id="clock"></span></div>
+</header>
+<main>
+  <section>
+    <div id="alerts"></div>
+    <div class="kpis">
+      <div class="kpi"><b id="kStaff">0</b><span>موظف في الشركة</span></div>
+      <div class="kpi"><b id="kRun">0</b><span>شغالين دلوقتي</span></div>
+      <div class="kpi"><b id="kToday">0</b><span>اشتغلوا النهارده</span></div>
+      <div class="kpi"><b id="kWait">0</b><span>محتاجين ردك</span></div>
+    </div>
+    <div id="depts"></div>
+  </section>
+  <aside>
+    <h3>آخر الشغل</h3>
+    <div id="feed"></div>
+    <div class="foot">آخر تحديث للبيانات: <span id="upd"></span><br>الصفحة بتعيد تحميل البيانات كل 30 ثانية.</div>
+  </aside>
+</main>
+<script>
+const LABEL={running:"شغال دلوقتي",needs_input:"مستني ردك",succeeded:"خلص شغله",failed:"فشل",stopped:"اتقطع",
+             paused:"متوقف",manual:"بيشتغل لما تطلبه",scheduled:"متجدول"};
+const fmtTime=d=>d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Cairo"});
+const fmtDay=d=>d.toLocaleDateString("ar-EG",{day:"numeric",month:"short",timeZone:"Africa/Cairo"});
+function rel(iso,future){
+  if(!iso) return "—";
+  const d=new Date(iso), s=Math.round((d-Date.now())/1000)*(future?1:-1);
+  if(future&&s<=0) return "دلوقتي";
+  const m=Math.floor(s/60), h=Math.floor(m/60), dd=Math.floor(h/24);
+  const t=dd>0?`${dd} يوم`:h>0?`${h} س ${m%60} د`:m>0?`${m} د`:`${s} ث`;
+  return future?`بعد ${t}`:`من ${t}`;
+}
+function cairoDay(d){return d.toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"})}
+function render(){
+  const O=window.OFFICE; if(!O) return;
+  const all=O.departments.flatMap(d=>d.staff.map(s=>({...s,dept:d.name})));
+  // a scheduled one-off whose time passed is shown as running until the next data refresh
+  all.forEach(s=>{ if(s.status==="scheduled"&&s.nextRun&&new Date(s.nextRun)<=Date.now()) s.status="running"; });
+  const today=cairoDay(new Date());
+  kStaff.textContent=all.length;
+  kRun.textContent=all.filter(s=>s.status==="running").length;
+  kToday.textContent=all.filter(s=>s.lastRun&&cairoDay(new Date(s.lastRun))===today).length;
+  const waiting=all.filter(s=>s.status==="needs_input"||s.status==="failed");
+  kWait.textContent=all.filter(s=>s.status==="needs_input").length;
+  alerts.innerHTML=waiting.map(s=>`<div class="alert">⚠ <b>${s.name}</b>: ${s.summary}</div>`).join("");
+  depts.innerHTML=O.departments.map(d=>{
+    const staff=d.staff.map(s=>all.find(a=>a.id===s.id));
+    const busy=staff.filter(s=>s.status==="running").length;
+    return `<div class="dept"><h2><i>${d.icon}</i>${d.name}<em>· ${staff.length} موظف${busy?` · ${busy} شغال`:""}</em></h2><div class="grid">`+
+      staff.map(s=>`<div class="emp ${s.status}">
+        <div class="top"><div class="av">${d.icon}<s></s></div><div><div class="nm">${s.name}</div><div class="rl">${s.role}</div></div></div>
+        <span class="pill p-${s.status}">${LABEL[s.status]||s.status}</span>
+        <div class="sum ${s.status==="running"?"typing":""}">${s.status==="running"?"بيشتغل على المهمة دلوقتي":s.summary}</div>
+        <div class="meta"><span>آخر شغل: <b>${s.lastRun?rel(s.lastRun):"—"}</b></span>
+          <span>${s.nextRun?`الجاي: <b>${rel(s.nextRun,true)}</b>`:s.every}</span></div>
+        ${s.runs?`<div class="meta" style="border:0;padding-top:0;margin-top:4px"><span>${s.every}</span><span>اشتغل <b>${s.runs}</b> مرة</span></div>`:""}
+      </div>`).join("")+`</div></div>`;
+  }).join("");
+  feed.innerHTML=all.filter(s=>s.lastRun).sort((a,b)=>new Date(b.lastRun)-new Date(a.lastRun)).slice(0,10)
+    .map(s=>{const d=new Date(s.lastRun);return `<div class="ev"><time>${cairoDay(d)===today?fmtTime(d):fmtDay(d)}</time><div><b>${s.name}</b>: ${s.summary}</div></div>`}).join("");
+  upd.textContent=O.updated?`${fmtDay(new Date(O.updated))} ${fmtTime(new Date(O.updated))} (${rel(O.updated)})`:"—";
+}
+function reloadData(){
+  const sc=document.createElement("script");
+  sc.src="office-data.js?t="+Date.now();
+  sc.onload=()=>{render();sc.remove()}; sc.onerror=()=>sc.remove();
+  document.head.appendChild(sc);
+}
+function tick(){clock.textContent=new Date().toLocaleTimeString("ar-EG",{timeZone:"Africa/Cairo"})}
+reloadData(); setInterval(reloadData,30000); setInterval(render,15000); setInterval(tick,1000); tick();
+</script>
+</body>
+</html>
