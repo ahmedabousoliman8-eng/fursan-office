@@ -62,6 +62,10 @@
   .prop .h{display:flex;gap:10px;align-items:center;font-weight:700} .prop .n{background:var(--gold);color:#0b1b33;border-radius:6px;padding:1px 8px}
   .prop .w{margin:6px 0;font-size:13.5px;line-height:1.6} .prop .m{display:flex;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:12.5px}
   .prop .m b{color:var(--txt);font-weight:600}
+  .pb{display:flex;gap:8px;margin-top:10px} .pb button,.skipall{font:inherit;font-size:13px;border-radius:8px;padding:6px 14px;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold2)}
+  .pb button.ok{background:var(--gold);color:#0b1b33;font-weight:700} .pb button:hover,.skipall:hover{filter:brightness(1.15)}
+  .prop.done{opacity:.45} .skipall{margin-top:12px;width:100%}
+  #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0b1b33;padding:10px 18px;border-radius:10px;font-weight:700;display:none;z-index:9}
   a{color:var(--gold2)}
 </style>
 </head>
@@ -116,9 +120,11 @@ function render(){
   kWait.textContent=all.filter(s=>s.status==="needs_input").length;
   alerts.innerHTML=waiting.map(s=>`<div class="alert">⚠ <b>${s.name}</b>: ${s.summary}</div>`).join("");
   const P=(O.proposals||[]);
-  props.innerHTML=P.length?`<div class="props"><h2>♛ أدوات جديدة مستنية موافقتك (${P.length})</h2><p class="s">ابعت في الشات: "وافقت على رقم ..." والمخترع يبنيها</p>`+
+  props.innerHTML=P.length?`<div class="props"><h2>♛ أدوات جديدة مستنية موافقتك (${P.length})</h2><p class="s">دوس "وافق" أو "سكيب"، والشركة تنفّذ لوحدها: موظف القرارات بيشوف القرارات كل 10 دقايق ويشغّل المخترع</p>`+
     P.map(x=>`<div class="prop"><div class="h"><span class="n">${x.n}</span>${x.name}</div><div class="w">${x.why||""}</div>
-      <div class="m">${x.buyer?`<span>مين هيدفع: <b>${x.buyer}</b></span>`:""}${x.price?`<span>السعر: <b>${x.price}</b></span>`:""}${x.hours?`<span>وقت البناء: <b>${x.hours}</b></span>`:""}${x.confidence?`<span>الثقة: <b>${x.confidence}</b></span>`:""}</div></div>`).join("")+`</div>`:"";
+      <div class="m">${x.buyer?`<span>مين هيدفع: <b>${x.buyer}</b></span>`:""}${x.price?`<span>السعر: <b>${x.price}</b></span>`:""}${x.hours?`<span>وقت البناء: <b>${x.hours}</b></span>`:""}${x.confidence?`<span>الثقة: <b>${x.confidence}</b></span>`:""}</div>
+      <div class="pb"><button class="ok" onclick="pick(this,'approve',${x.n},'${x.name}')">✔ وافق</button><button onclick="pick(this,'skip',${x.n},'${x.name}')">✖ سكيب</button></div></div>`).join("")+
+    `<button class="skipall" onclick="pick(null,'skip_all',null,'')">↻ سكيب الكل وهات 3 جداد</button></div>`:"";
   depts.innerHTML=O.departments.map(d=>{
     const staff=d.staff.map(s=>all.find(a=>a.id===s.id));
     const busy=staff.filter(s=>s.status==="running").length;
@@ -144,6 +150,23 @@ function reloadData(){
 }
 function tick(){clock.textContent=new Date().toLocaleTimeString("ar-EG",{timeZone:"Africa/Cairo"})}
 reloadData(); setInterval(reloadData,30000); setInterval(render,15000); setInterval(tick,1000); tick();
+</script>
+<div id="toast"></div>
+<script>
+const TXT={approve:(n,m)=>`وافقت على رقم ${n}: ${m}`,skip:(n,m)=>`سكيب رقم ${n}: ${m}`,skip_all:()=>"سكيب الكل وهات 3 أدوات جداد"};
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display="none",5000);}
+async function pick(btn,action,n,name){
+  const msg=TXT[action](n,name);
+  if(location.protocol.startsWith("http")){
+    try{
+      const r=await fetch("/api/decision",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action,n,name})});
+      if(r.ok){toast("✔ اتسجل: "+msg+" · الشركة هتنفّذ خلال 10 دقايق");if(btn)btn.closest(".prop").classList.add("done");return;}
+    }catch(e){}
+  }
+  const done=()=>toast("الصفحة مش متوصلة بالشركة، فنسخت الأمر: الصقه في شات Claude");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(done,()=>{fallback(msg);done();});}else{fallback(msg);done();}
+}
+function fallback(m){const a=document.createElement("textarea");a.value=m;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();}
 </script>
 </body>
 </html>
