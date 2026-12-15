@@ -7,7 +7,7 @@ window.OFFICE = {
     { n: 2, name: "الفواتير والإيصالات لإكسل مع فحص الضريبة", why: "أدوات OCR الجديدة عليها 544 مستخدم في الشهر، ومفيش أداة بتطلع الفاتورة حقول منظمة", buyer: "محاسبين وأقسام حسابات في الخليج ومصر", price: "0.03$ للصفحة (حوالي 50$ أول شهر)", hours: 16, confidence: "متوسطة" },
     { n: 3, name: "سرعة المواقع بالجملة + بيانات الزوار الحقيقيين", why: "منافس جديد وصل 240 مستخدم في الشهر، وبيانات CrUX مالهاش منافس", buyer: "متخصصين SEO ووكالات المواقع", price: "0.003$ للرابط (حوالي 33$ أول شهر)", hours: 8, confidence: "متوسطة" }
   ],
-  updated: "2026-12-15T16:55:00Z",
+  updated: "2026-12-15T17:26:13Z",
   departments: [
     {
       id: "rnd", name: "البحث والتطوير (أدوات الاستور)", icon: "♛",
@@ -77,8 +77,8 @@ window.OFFICE = {
       id: "ops", name: "التشغيل", icon: "♟",
       staff: [
         { id: "office-publisher", name: "مسؤول النشر الأونلاين", role: "يرفع آخر تحديث لصفحة الشركة على GitHub كل ساعة", every: "كل ساعة مع المراقب",
-          status: "needs_input", lastRun: null, nextRun: null, runs: null,
-          summary: "مستني توكن GitHub عشان أرفع التحديثات" },
+          status: "failed", lastRun: "2026-12-15T17:26:13Z", nextRun: null, runs: null,
+          summary: "توكن GitHub بيقرا بس ومش بيكتب، محتاج صلاحية Contents: Read and write" },
         { id: "daily-archive-old-sessions", name: "مسؤول الأرشيف", role: "يأرشف الجلسات القديمة عشان التطبيق يفضل نضيف", every: "كل يوم 11 بالليل",
           status: "succeeded", lastRun: "2026-12-14T21:01:29Z", nextRun: "2026-12-15T21:07:09Z", runs: null,
           summary: "الأرشفة خلصت" }
