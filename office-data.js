@@ -3,30 +3,52 @@
 // status: running | needs_input | succeeded | failed | stopped | paused | manual | scheduled
 window.OFFICE = {
   proposals: [
-    { n: 1, name: "تفريغ الصوت والفيديو بالعربي واللهجات", why: "5 أدوات تفريغ جديدة عليها 1,443 مستخدم في الشهر، ومفيش واحدة متخصصة في العامية", buyer: "صناع محتوى وبودكاست ومترجمين وباحثين", price: "0.004$ للدقيقة (حوالي 21$ أول شهر)", hours: 12, confidence: "عالية" },
-    { n: 2, name: "الفواتير والإيصالات لإكسل مع فحص الضريبة", why: "أدوات OCR الجديدة عليها 544 مستخدم في الشهر، ومفيش أداة بتطلع الفاتورة حقول منظمة", buyer: "محاسبين وأقسام حسابات في الخليج ومصر", price: "0.03$ للصفحة (حوالي 50$ أول شهر)", hours: 16, confidence: "متوسطة" },
-    { n: 3, name: "سرعة المواقع بالجملة + بيانات الزوار الحقيقيين", why: "منافس جديد وصل 240 مستخدم في الشهر، وبيانات CrUX مالهاش منافس", buyer: "متخصصين SEO ووكالات المواقع", price: "0.003$ للرابط (حوالي 33$ أول شهر)", hours: 8, confidence: "متوسطة" },
-    { n: 4, name: "تحويل المواقع لـ Markdown للذكاء الاصطناعي", why: "سوق 13 ألف مستخدم في الشهر، ومنافس جديد بضعف سعرنا وصل 344 في شهر", buyer: "مطورين AI وشركات الشات بوتس", price: "1.5$ لكل 1,000 صفحة (حوالي 90$ أول شهر)", hours: 10, confidence: "عالية" },
-    { n: 5, name: "تحميل ملفات بالجملة في ZIP", why: "3 أدوات جديدة كسبت 402 مستخدم في الشهر، وإحنا بنص سعرهم", buyer: "مطورين أتمتة وفرق متاجر ومكاتب", price: "1$ لكل 1,000 ملف (حوالي 55$ أول شهر)", hours: 7, confidence: "عالية" }
+    {
+      "n": 7,
+      "name": "تحويل الصور وملفات PDF المتصورة لنص وWord (OCR)",
+      "why": "أداتين OCR جداد وصلوا 259 و184 مستخدم في أقل من 3 شهور، وإحنا أرخص 3-10 مرات ومعانا Word عربي",
+      "buyer": "مطورين AI وأتمتة، مكاتب ومحاسبين بيحوّلوا أرشيف ورق، ووكلاء MCP",
+      "price": "0.0015$ للصفحة (حوالي 28$ أول شهر)",
+      "hours": 8,
+      "confidence": "عالية"
+    },
+    {
+      "n": 8,
+      "name": "ريفيوهات App Store وGoogle Play في run واحد",
+      "why": "سوق 4,000 مستخدم في الشهر، وأداة جديدة وصلت 327 مستخدم من غير تقييمات، وإحنا الستورين في run واحد",
+      "buyer": "مديرين منتج ووكالات ASO وشركات تطبيقات في الخليج ومصر وبرا",
+      "price": "0.0002$ للريفيو (حوالي 31$ أول شهر)",
+      "hours": 8,
+      "confidence": "عالية"
+    },
+    {
+      "n": 9,
+      "name": "استخراج فريمات ومشاهد الفيديو للذكاء الاصطناعي",
+      "why": "أداة جديدة وصلت 389 مستخدم في الشهر (132 في آخر أسبوع)، وإحنا بنص سعرها",
+      "buyer": "مطورين AI بيحللوا فيديوهات، فرق datasets، ومحررين فيديو",
+      "price": "0.001$ للفريم (حوالي 22$ أول شهر)",
+      "hours": 6,
+      "confidence": "عالية"
+    }
   ],
-  updated: "2026-12-15T21:52:34Z",
+  updated: "2026-12-16T09:51:28Z",
   departments: [
     {
       id: "rnd", name: "البحث والتطوير (أدوات الاستور)", icon: "♛",
       staff: [
         { id: "tool-inventor", name: "مخترع الأدوات", role: "مبرمج خبير: يدوّر على طلب حقيقي، ويقترح أدوات جديدة لاستورك بأسبابها، ومايبنيش غير بعد موافقتك", every: "كل يوم 1 الضهر",
-          status: "needs_input", lastRun: "2026-12-15T17:45:00Z", nextRun: null, runs: 3,
-          summary: "بنيت رقم 6 (كاشف التقنيات مع سلة وزد) ورفعته private، مستني موافقتك على النشر والتسعير. و5 اقتراحات تانية مستنية رأيك" }
+          status: "needs_input", lastRun: "2026-12-15T23:34:16Z", nextRun: null, runs: 4,
+          summary: "3 أدوات جديدة مستنية موافقتك: OCR للصور وPDF، ريفيوهات الستورين، وفريمات الفيديو للـ AI" }
       ]
     },
     {
       id: "mgmt", name: "الإدارة", icon: "♚",
       staff: [
         { id: "workhub-manager-daily", name: "مدير الشركة", role: "يراجع كل مصادر الدخل كل يوم، يقدّم العروض، ويكتب التقرير اليومي", every: "كل يوم 9 الصبح",
-          status: "needs_input", lastRun: "2026-12-15T10:13:00Z", nextRun: "2026-12-16T07:05:32Z", runs: 21,
+          status: "needs_input", lastRun: "2026-12-16T09:50:10.152Z", nextRun: "2026-12-17T07:05:32.000Z", runs: 22,
           summary: "مستني ردك في جلسته" },
         { id: "workhub-watch-hourly", name: "مراقب الفرص", role: "بيلف على كل الفرص كل ساعة، ويصحّي المدير لو لقى شغل مدفوع", every: "كل ساعة 8ص–12م",
-          status: "running", lastRun: "2026-12-15T21:52:11Z", nextRun: "2026-12-16T06:52:11Z", runs: 129,
+          status: "running", lastRun: "2026-12-16T09:51:07.171Z", nextRun: "2026-12-16T10:52:11.000Z", runs: 130,
           summary: "اللفة خلصت من غير تنبيهات، فالمدير ماصحيش" }
       ]
     },
@@ -34,8 +56,8 @@ window.OFFICE = {
       id: "sales", name: "المبيعات والعملاء", icon: "♞",
       staff: [
         { id: "mostaql-agent", name: "مندوب مستقل", role: "يتابع ردود العملاء ويجهز عروض للمشاريع الجديدة على مستقل", every: "كل نص ساعة 8ص–12م",
-          status: "succeeded", lastRun: "2026-12-15T21:31:20Z", nextRun: "2026-12-16T06:01:20Z", runs: 127,
-          summary: "مفيش رسايل ولا إشعارات جديدة من مستقل، و5 عروض لسه مستنية الموافقة" },
+          status: "succeeded", lastRun: "2026-12-16T09:50:10.410Z", nextRun: "2026-12-16T10:01:20.000Z", runs: 128,
+          summary: "مفيش رسايل ولا إشعارات جديدة، الـ15 عرض زي ما هم، ومفيش مشروع جديد مناسب" },
         { id: "mostaql-fresh-scout", name: "صياد المشاريع الجديدة", role: "يصطاد مشاريع مستقل اللي عليها أقل من 10 عروض", every: "كل ساعة",
           status: "paused", lastRun: "2026-12-05T15:20:41Z", nextRun: null, runs: 23,
           summary: "متوقف، شغله اتدمج في مندوب مستقل" },
@@ -48,8 +70,8 @@ window.OFFICE = {
       id: "products", name: "المنتجات (أدوات Apify)", icon: "♜",
       staff: [
         { id: "apify-actors-daily-stats", name: "محلل الاستخدام", role: "يشوف مين استخدم أدواتك وكام دخل", every: "كل يوم 10 الصبح",
-          status: "succeeded", lastRun: "2026-12-15T10:13:01Z", nextRun: "2026-12-16T08:04:51Z", runs: 23,
-          summary: "IBAN Validator عليها مستخدم خارجي واحد غيرك" },
+          status: "succeeded", lastRun: "2026-12-16T09:50:10.209Z", nextRun: "2026-12-17T08:04:51.000Z", runs: 24,
+          summary: "ديسمبر: 396 زيارة و30 تشغيل، وIBAN Validator عليها 2 مستخدمين مجانا (واحد غالبا من برا)" },
         { id: "apify-weekly-report", name: "كاتب التقرير الأسبوعي", role: "تقرير المستخدمين والدخل والزيارات كل اتنين", every: "كل اتنين 9 الصبح",
           status: "succeeded", lastRun: "2026-12-14T11:05:44Z", nextRun: "2026-12-21T07:02:16Z", runs: 4,
           summary: "ماشتغلش لأن Claude in Chrome ماكانش متوصل" },
@@ -60,25 +82,25 @@ window.OFFICE = {
           status: "scheduled", lastRun: null, nextRun: "2026-12-16T13:00:00Z", runs: 0,
           summary: "بكرة 3 العصر. رسالة العميل مش هتتبعت لأنه رد" },
         { id: "apify-growth", name: "مسوّق المتجر", role: "يحسّن صفحات الأدوات والكلمات والأسعار", every: "يدوي",
-          status: "manual", lastRun: null, nextRun: null, runs: null,
-          summary: "بيشتغل لما تطلبه" }
+          status: "succeeded", lastRun: "2026-12-15T23:26:00Z", nextRun: null, runs: 2,
+          summary: "اتطبّقت عناوين ووصف وSEO جداد لـ Colorado وTruck Insurance وBank Reconciliation بموافقة أحمد. 6 بوستات جاهزة ومانتشرتش" }
       ]
     },
     {
       id: "inbox", name: "البريد والمتابعة", icon: "♝",
       staff: [
         { id: "money-email-watch", name: "مراقب إيميلات الفلوس", role: "مستقل، GitHub، PayPal، HackerOne", every: "كل ساعة",
-          status: "succeeded", lastRun: "2026-12-15T21:28:33Z", nextRun: "2026-12-15T22:28:33Z", runs: 174,
+          status: "succeeded", lastRun: "2026-12-15T23:28:34.391Z", nextRun: "2026-12-16T10:28:33.000Z", runs: 176,
           summary: "مفيش إيميلات جديدة عن شغل أو فلوس" },
         { id: "check-42-abudhabi-reply", name: "متابع 42 أبوظبي", role: "مستني ردهم على إيميل الهاكاثون", every: "كل ساعة",
-          status: "succeeded", lastRun: "2026-12-15T21:10:00Z", nextRun: "2026-12-15T22:03:46Z", runs: 207,
+          status: "succeeded", lastRun: "2026-12-16T09:51:06.365Z", nextRun: "2026-12-16T10:03:46.000Z", runs: 210,
           summary: "لسه مفيش رد" }
       ]
     },
     {
       id: "ops", name: "التشغيل", icon: "♟",
       staff: [
-        { id: "office-decisions", name: "موظف القرارات", role: "بينفّذ زراير وافق وسكيب من صفحة الشركة", status: "scheduled", schedule: "كل 10 دقايق", summary: "مستني تفعيل المهمة بتاعته عشان يبدأ ينفّذ الزراير", lastRun: null, nextRun: "2026-12-15T22:08:23Z", runs: 0 },
+        { id: "office-decisions", name: "موظف القرارات", role: "بينفّذ زراير وافق وسكيب من صفحة الشركة", status: "needs_input", schedule: "كل 5 دقايق", summary: "مستني ردك في جلسته", lastRun: "2026-12-16T09:51:07.678Z", nextRun: "2026-12-16T09:57:23.000Z", runs: 5 },
         { id: "office-publisher", name: "مسؤول النشر الأونلاين", role: "يرفع آخر تحديث لصفحة الشركة على GitHub كل ساعة", every: "كل ساعة مع المراقب",
           status: "succeeded", lastRun: "2026-12-15T22:01:05Z", nextRun: null, runs: null,
           summary: "التوكن اتظبط على الكتابة، والصفحة الأونلاين بتتحدث لوحدها" },
