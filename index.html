@@ -120,7 +120,7 @@ function render(){
   kWait.textContent=all.filter(s=>s.status==="needs_input").length;
   alerts.innerHTML=waiting.map(s=>`<div class="alert">⚠ <b>${s.name}</b>: ${s.summary}</div>`).join("");
   const P=(O.proposals||[]);
-  props.innerHTML=P.length?`<div class="props"><h2>♛ أدوات جديدة مستنية موافقتك (${P.length})</h2><p class="s">دوس "وافق" أو "سكيب"، والشركة تنفّذ لوحدها: موظف القرارات بيشوف القرارات كل 10 دقايق ويشغّل المخترع</p>`+
+  props.innerHTML=P.length?`<div class="props"><h2>♛ أدوات جديدة مستنية موافقتك (${P.length})</h2><p class="s">دوس "وافق" أو "سكيب"، والشركة تنفّذ لوحدها: موظف القرارات بيشوف القرارات كل 5 دقايق ويشغّل المخترع (التنفيذ بيبدأ خلال 5 لـ 15 دقيقة)</p>`+
     P.map(x=>`<div class="prop"><div class="h"><span class="n">${x.n}</span>${x.name}</div><div class="w">${x.why||""}</div>
       <div class="m">${x.buyer?`<span>مين هيدفع: <b>${x.buyer}</b></span>`:""}${x.price?`<span>السعر: <b>${x.price}</b></span>`:""}${x.hours?`<span>وقت البناء: <b>${x.hours}</b></span>`:""}${x.confidence?`<span>الثقة: <b>${x.confidence}</b></span>`:""}</div>
       <div class="pb"><button class="ok" onclick="pick(this,'approve',${x.n},'${x.name}')">✔ وافق</button><button onclick="pick(this,'skip',${x.n},'${x.name}')">✖ سكيب</button></div></div>`).join("")+
@@ -160,7 +160,7 @@ async function pick(btn,action,n,name){
   if(location.protocol.startsWith("http")){
     try{
       const r=await fetch("/api/decision",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action,n,name})});
-      if(r.ok){toast("✔ اتسجل: "+msg+" · الشركة هتنفّذ خلال 10 دقايق");if(btn)btn.closest(".prop").classList.add("done");return;}
+      if(r.ok){toast("✔ اتسجل: "+msg+" · الشركة هتبدأ تنفّذ خلال 5 لـ 15 دقيقة");if(btn)btn.closest(".prop").classList.add("done");return;}
     }catch(e){}
   }
   const done=()=>toast("الصفحة مش متوصلة بالشركة، فنسخت الأمر: الصقه في شات Claude");
