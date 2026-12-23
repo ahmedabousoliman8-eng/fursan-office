@@ -31,7 +31,7 @@ window.OFFICE = {
       "confidence": "عالية"
     }
   ],
-  updated: "2026-12-22T21:17:19.601Z",
+  updated: "2026-12-23T06:52:40.043Z",
   departments: [
     {
       id: "rnd", name: "البحث والتطوير (أدوات الاستور)", icon: "♛",
@@ -48,7 +48,7 @@ window.OFFICE = {
           status: "succeeded", lastRun: "2026-12-22T16:09:15.932Z", nextRun: "2026-12-23T07:05:32.000Z", runs: 24,
           summary: "مستني ردك في جلسته" },
         { id: "workhub-watch-hourly", name: "مراقب الفرص", role: "بيلف على كل الفرص كل ساعة، ويصحّي المدير لو لقى شغل مدفوع", every: "كل ساعة 8ص–12م",
-          status: "running", lastRun: "2026-12-22T21:16:34.252Z", nextRun: "2026-12-22T21:52:11.000Z", runs: 135,
+          status: "running", lastRun: "2026-12-23T06:52:13.821Z", nextRun: "2026-12-23T07:52:11.000Z", runs: 137,
           summary: "اللفة خلصت من غير تنبيهات، فالمدير ماصحيش" }
       ]
     },
@@ -56,8 +56,8 @@ window.OFFICE = {
       id: "sales", name: "المبيعات والعملاء", icon: "♞",
       staff: [
         { id: "mostaql-agent", name: "مندوب مستقل", role: "يتابع ردود العملاء ويجهز عروض للمشاريع الجديدة على مستقل", every: "كل نص ساعة 8ص–12م",
-          status: "succeeded", lastRun: "2026-12-22T17:32:00.344Z", nextRun: "2026-12-22T21:31:20.000Z", runs: 136,
-          summary: "مفيش ردود ولا مشروع جديد مناسب على مستقل" },
+          status: "succeeded", lastRun: "2026-12-23T06:31:23.002Z", nextRun: "2026-12-23T07:01:20.000Z", runs: 140,
+          summary: "مفيش ردود ولا مشاريع جديدة مناسبة على مستقل" },
         { id: "mostaql-fresh-scout", name: "صياد المشاريع الجديدة", role: "يصطاد مشاريع مستقل اللي عليها أقل من 10 عروض", every: "كل ساعة",
           status: "paused", lastRun: "2026-12-05T15:20:41.540Z", nextRun: null, runs: 23,
           summary: "متوقف، شغله اتدمج في مندوب مستقل" },
@@ -90,23 +90,23 @@ window.OFFICE = {
       id: "inbox", name: "البريد والمتابعة", icon: "♝",
       staff: [
         { id: "money-email-watch", name: "مراقب إيميلات الفلوس", role: "مستقل، GitHub، PayPal، HackerOne", every: "كل ساعة",
-          status: "succeeded", lastRun: "2026-12-22T17:29:13.246Z", nextRun: "2026-12-22T22:28:33.000Z", runs: 183,
-          summary: "مفيش جديد في إيميلات الشغل والفلوس آخر ساعتين" },
+          status: "succeeded", lastRun: "2026-12-23T06:28:35.660Z", nextRun: "2026-12-23T07:28:33.000Z", runs: 191,
+          summary: "مفيش جديد في إيميلات الشغل والفلوس في آخر ساعتين" },
         { id: "check-42-abudhabi-reply", name: "متابع 42 أبوظبي", role: "مستني ردهم على إيميل الهاكاثون", every: "كل ساعة",
-          status: "succeeded", lastRun: "2026-12-22T21:16:33.194Z", nextRun: "2026-12-22T22:03:46.000Z", runs: 218,
-          summary: "لسه مفيش رد" }
+          status: "needs_input", lastRun: "2026-12-23T06:03:48.531Z", nextRun: "2026-12-23T07:03:46.000Z", runs: 226,
+          summary: "مستني ردك في جلسته" }
       ]
     },
     {
       id: "ops", name: "التشغيل", icon: "♟",
       staff: [
-        { id: "office-decisions", name: "موظف القرارات", role: "بينفّذ زراير وافق وسكيب من صفحة الشركة", status: "stopped", schedule: "كل 5 دقايق", summary: "مستني ردك في جلسته", lastRun: "2026-12-22T17:06:44.071Z", nextRun: "2026-12-22T21:22:23.000Z", runs: 14 },
+        { id: "office-decisions", name: "موظف القرارات", role: "بينفّذ زراير وافق وسكيب من صفحة الشركة", status: "running", schedule: "كل 5 دقايق", summary: "مستني ردك في جلسته", lastRun: "2026-12-23T06:52:25.849Z", nextRun: "2026-12-23T06:57:23.000Z", runs: 24 },
         { id: "office-publisher", name: "مسؤول النشر الأونلاين", role: "يرفع آخر تحديث لصفحة الشركة على GitHub كل ساعة", every: "كل ساعة مع المراقب",
-          status: "succeeded", lastRun: "2026-12-22T16:53:39.968Z", nextRun: null, runs: null,
-          summary: "رفعت آخر تحديث على صفحة الشركة الأونلاين" },
+          status: "failed", lastRun: "2026-12-22T21:53:23.764Z", nextRun: null, runs: null,
+          summary: "الرفع فشل: مشكلة اتصال بالنت وقت النشر" },
         { id: "daily-archive-old-sessions", name: "مسؤول الأرشيف", role: "يأرشف الجلسات القديمة عشان التطبيق يفضل نضيف", every: "كل يوم 11 بالليل",
-          status: "running", lastRun: "2026-12-22T21:16:33.058Z", nextRun: "2026-12-23T21:07:09.000Z", runs: 15,
-          summary: "ماشتغلش: اشتراك Claude فيه مشكلة دفع" }
+          status: "succeeded", lastRun: "2026-12-22T21:16:33.058Z", nextRun: "2026-12-23T21:07:09.000Z", runs: 15,
+          summary: "أرشف 39 جلسة قديمة متكررة وساب أحدث جلسة من كل مهمة" }
       ]
     }
   ]
