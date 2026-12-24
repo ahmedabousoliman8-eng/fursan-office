@@ -31,7 +31,7 @@ window.OFFICE = {
       "confidence": "عالية"
     }
   ],
-  updated: "2026-12-24T00:33:53.038Z",
+  updated: "2026-12-24T11:36:20.523Z",
   departments: [
     {
       id: "rnd", name: "البحث والتطوير (أدوات الاستور)", icon: "♛",
@@ -45,10 +45,10 @@ window.OFFICE = {
       id: "mgmt", name: "الإدارة", icon: "♚",
       staff: [
         { id: "workhub-manager-daily", name: "مدير الشركة", role: "يراجع كل مصادر الدخل كل يوم، يقدّم العروض، ويكتب التقرير اليومي", every: "كل يوم 9 الصبح",
-          status: "succeeded", lastRun: "2026-12-23T07:05:35.146Z", nextRun: "2026-12-24T07:05:32.000Z", runs: 25,
+          status: "needs_input", lastRun: "2026-12-24T11:34:45.580Z", nextRun: "2026-12-25T07:05:32.000Z", runs: 26,
           summary: "مستني ردك في جلسته" },
         { id: "workhub-watch-hourly", name: "مراقب الفرص", role: "بيلف على كل الفرص كل ساعة، ويصحّي المدير لو لقى شغل مدفوع", every: "كل ساعة 8ص–12م",
-          status: "running", lastRun: "2026-12-24T00:33:26.772Z", nextRun: "2026-12-24T06:52:11.000Z", runs: 143,
+          status: "running", lastRun: "2026-12-24T11:35:45.212Z", nextRun: "2026-12-24T11:52:11.000Z", runs: 144,
           summary: "اللفة خلصت من غير تنبيهات، فالمدير ماصحيش" }
       ]
     },
@@ -56,7 +56,7 @@ window.OFFICE = {
       id: "sales", name: "المبيعات والعملاء", icon: "♞",
       staff: [
         { id: "mostaql-agent", name: "مندوب مستقل", role: "يتابع ردود العملاء ويجهز عروض للمشاريع الجديدة على مستقل", every: "كل نص ساعة 8ص–12م",
-          status: "succeeded", lastRun: "2026-12-23T21:02:18.402Z", nextRun: "2026-12-24T06:01:20.000Z", runs: 151,
+          status: "running", lastRun: "2026-12-24T11:35:45.474Z", nextRun: "2026-12-24T12:01:20.000Z", runs: 153,
           summary: "مفيش رسايل ولا إشعارات جديدة على مستقل، و5 عروض لسه بانتظار الموافقة" },
         { id: "mostaql-fresh-scout", name: "صياد المشاريع الجديدة", role: "يصطاد مشاريع مستقل اللي عليها أقل من 10 عروض", every: "كل ساعة",
           status: "paused", lastRun: "2026-12-05T15:20:41.540Z", nextRun: null, runs: 23,
@@ -70,8 +70,8 @@ window.OFFICE = {
       id: "products", name: "المنتجات (أدوات Apify)", icon: "♜",
       staff: [
         { id: "apify-actors-daily-stats", name: "محلل الاستخدام", role: "يشوف مين استخدم أدواتك وكام دخل", every: "كل يوم 10 الصبح",
-          status: "succeeded", lastRun: "2026-12-23T14:43:01.263Z", nextRun: "2026-12-24T08:04:51.000Z", runs: 27,
-          summary: "أداتين عليهم مستخدم مجاني تاني غالبًا مش أنت: Website Contact Scraper وBulk IBAN Validator" },
+          status: "succeeded", lastRun: "2026-12-24T11:34:46.608Z", nextRun: "2026-12-25T08:04:51.000Z", runs: 28,
+          summary: "مفيش مستخدمين جداد ولا ربح على Apify من امبارح" },
         { id: "apify-weekly-report", name: "كاتب التقرير الأسبوعي", role: "تقرير المستخدمين والدخل والزيارات كل اتنين", every: "كل اتنين 9 الصبح",
           status: "failed", lastRun: "2026-12-21T23:20:32.991Z", nextRun: "2026-12-28T07:02:16.000Z", runs: 5,
           summary: "ماشتغلش: اشتراك Claude فيه مشكلة دفع" },
@@ -90,23 +90,23 @@ window.OFFICE = {
       id: "inbox", name: "البريد والمتابعة", icon: "♝",
       staff: [
         { id: "money-email-watch", name: "مراقب إيميلات الفلوس", role: "مستقل، GitHub، PayPal، HackerOne", every: "كل ساعة",
-          status: "running", lastRun: "2026-12-24T00:33:26.649Z", nextRun: "2026-12-24T01:28:33.000Z", runs: 197,
-          summary: "مفيش إيميلات شغل أو فلوس جديدة في آخر ساعتين" },
+          status: "succeeded", lastRun: "2026-12-24T05:29:27.057Z", nextRun: "2026-12-24T12:28:33.000Z", runs: 202,
+          summary: "مفيش إيميلات شغل أو فلوس جديدة" },
         { id: "check-42-abudhabi-reply", name: "متابع 42 أبوظبي", role: "مستني ردهم على إيميل الهاكاثون", every: "كل ساعة",
-          status: "needs_input", lastRun: "2026-12-23T21:04:44.065Z", nextRun: "2026-12-24T01:03:46.000Z", runs: 233,
+          status: "succeeded", lastRun: "2026-12-24T05:04:13.239Z", nextRun: "2026-12-24T12:03:46.000Z", runs: 239,
           summary: "مستني ردك في جلسته" }
       ]
     },
     {
       id: "ops", name: "التشغيل", icon: "♟",
       staff: [
-        { id: "office-decisions", name: "موظف القرارات", role: "بينفّذ زراير وافق وسكيب من صفحة الشركة", status: "stopped", schedule: "كل 5 دقايق", summary: "مستني ردك في جلسته", lastRun: "2026-12-23T21:04:58.201Z", nextRun: "2026-12-24T00:37:23.000Z", runs: 29 },
+        { id: "office-decisions", name: "موظف القرارات", role: "بينفّذ زراير وافق وسكيب من صفحة الشركة", status: "stopped", schedule: "كل 5 دقايق", summary: "مستني ردك في جلسته", lastRun: "2026-12-24T04:46:27.562Z", nextRun: "2026-12-24T11:42:23.000Z", runs: 35 },
         { id: "office-publisher", name: "مسؤول النشر الأونلاين", role: "يرفع آخر تحديث لصفحة الشركة على GitHub كل ساعة", every: "كل ساعة مع المراقب",
-          status: "succeeded", lastRun: "2026-12-23T20:53:43.027Z", nextRun: null, runs: null,
+          status: "succeeded", lastRun: "2026-12-24T00:33:55.292Z", nextRun: null, runs: null,
           summary: "رفعت آخر تحديث على صفحة الشركة الأونلاين" },
         { id: "daily-archive-old-sessions", name: "مسؤول الأرشيف", role: "يأرشف الجلسات القديمة عشان التطبيق يفضل نضيف", every: "كل يوم 11 بالليل",
-          status: "running", lastRun: "2026-12-24T00:33:26.897Z", nextRun: "2026-12-24T21:07:09.000Z", runs: 16,
-          summary: "أرشف 39 جلسة قديمة متكررة وساب أحدث جلسة من كل مهمة" }
+          status: "succeeded", lastRun: "2026-12-24T00:33:26.897Z", nextRun: "2026-12-24T21:07:09.000Z", runs: 16,
+          summary: "أرشف 40 جلسة قديمة متكررة وساب أحدث جلسة من كل مهمة" }
       ]
     }
   ]
