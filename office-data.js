@@ -31,7 +31,7 @@ window.OFFICE = {
       "confidence": "عالية"
     }
   ],
-  updated: "2026-12-24T15:53:31.916Z",
+  updated: "2026-12-24T18:11:35.805Z",
   departments: [
     {
       id: "rnd", name: "البحث والتطوير (أدوات الاستور)", icon: "♛",
@@ -48,7 +48,7 @@ window.OFFICE = {
           status: "needs_input", lastRun: "2026-12-24T11:34:45.580Z", nextRun: "2026-12-25T07:05:32.000Z", runs: 26,
           summary: "مستني ردك في جلسته" },
         { id: "workhub-watch-hourly", name: "مراقب الفرص", role: "بيلف على كل الفرص كل ساعة، ويصحّي المدير لو لقى شغل مدفوع", every: "كل ساعة 8ص–12م",
-          status: "running", lastRun: "2026-12-24T15:52:57.948Z", nextRun: "2026-12-24T16:52:11.000Z", runs: 149,
+          status: "running", lastRun: "2026-12-24T18:10:54.388Z", nextRun: "2026-12-24T18:52:11.000Z", runs: 150,
           summary: "اللفة خلصت من غير تنبيهات، فالمدير ماصحيش" }
       ]
     },
@@ -56,8 +56,8 @@ window.OFFICE = {
       id: "sales", name: "المبيعات والعملاء", icon: "♞",
       staff: [
         { id: "mostaql-agent", name: "مندوب مستقل", role: "يتابع ردود العملاء ويجهز عروض للمشاريع الجديدة على مستقل", every: "كل نص ساعة 8ص–12م",
-          status: "succeeded", lastRun: "2026-12-24T15:32:06.837Z", nextRun: "2026-12-24T16:01:20.000Z", runs: 161,
-          summary: "مفيش ردود على مستقل ولا مشروع جديد مناسب" },
+          status: "succeeded", lastRun: "2026-12-24T16:32:07.405Z", nextRun: "2026-12-24T18:31:20.000Z", runs: 163,
+          summary: "مفيش ردود ولا مشروع جديد مناسب على مستقل، و5 عروض لسه مستنية الموافقة" },
         { id: "mostaql-fresh-scout", name: "صياد المشاريع الجديدة", role: "يصطاد مشاريع مستقل اللي عليها أقل من 10 عروض", every: "كل ساعة",
           status: "paused", lastRun: "2026-12-05T15:20:41.540Z", nextRun: null, runs: 23,
           summary: "متوقف، شغله اتدمج في مندوب مستقل" },
@@ -90,19 +90,19 @@ window.OFFICE = {
       id: "inbox", name: "البريد والمتابعة", icon: "♝",
       staff: [
         { id: "money-email-watch", name: "مراقب إيميلات الفلوس", role: "مستقل، GitHub، PayPal، HackerOne", every: "كل ساعة",
-          status: "succeeded", lastRun: "2026-12-24T15:29:19.721Z", nextRun: "2026-12-24T16:28:33.000Z", runs: 207,
+          status: "running", lastRun: "2026-12-24T18:10:49.248Z", nextRun: "2026-12-24T18:28:33.000Z", runs: 209,
           summary: "مفيش جديد في إيميلات الشغل والفلوس" },
         { id: "check-42-abudhabi-reply", name: "متابع 42 أبوظبي", role: "مستني ردهم على إيميل الهاكاثون", every: "كل ساعة",
-          status: "needs_input", lastRun: "2026-12-24T15:04:32.635Z", nextRun: "2026-12-24T16:03:46.000Z", runs: 244,
+          status: "needs_input", lastRun: "2026-12-24T18:10:49.195Z", nextRun: "2026-12-24T19:03:46.000Z", runs: 246,
           summary: "مستني ردك في جلسته" }
       ]
     },
     {
       id: "ops", name: "التشغيل", icon: "♟",
       staff: [
-        { id: "office-decisions", name: "موظف القرارات", role: "بينفّذ زراير وافق وسكيب من صفحة الشركة", status: "needs_input", schedule: "كل 5 دقايق", summary: "مستني ردك في جلسته", lastRun: "2026-12-24T15:46:47.062Z", nextRun: "2026-12-24T15:57:23.000Z", runs: 41 },
+        { id: "office-decisions", name: "موظف القرارات", role: "بينفّذ زراير وافق وسكيب من صفحة الشركة", status: "needs_input", schedule: "كل 5 دقايق", summary: "مستني ردك في جلسته", lastRun: "2026-12-24T15:46:47.062Z", nextRun: "2026-12-24T18:17:23.000Z", runs: 41 },
         { id: "office-publisher", name: "مسؤول النشر الأونلاين", role: "يرفع آخر تحديث لصفحة الشركة على GitHub كل ساعة", every: "كل ساعة مع المراقب",
-          status: "succeeded", lastRun: "2026-12-24T14:53:33.000Z", nextRun: null, runs: null,
+          status: "succeeded", lastRun: "2026-12-24T15:53:36.010Z", nextRun: null, runs: null,
           summary: "رفعت آخر تحديث على صفحة الشركة الأونلاين" },
         { id: "daily-archive-old-sessions", name: "مسؤول الأرشيف", role: "يأرشف الجلسات القديمة عشان التطبيق يفضل نضيف", every: "كل يوم 11 بالليل",
           status: "succeeded", lastRun: "2026-12-24T00:33:26.897Z", nextRun: "2026-12-24T21:07:09.000Z", runs: 16,
